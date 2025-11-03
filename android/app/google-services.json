@@ -1,0 +1,90 @@
+{
+  "project_info": {
+    "project_number": "981167278749",
+    "project_id": "emmet-home",
+    "storage_bucket": "emmet-home.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:981167278749:android:859262b6489577d6ea6274",
+        "android_client_info": {
+          "package_name": "com.example.emmet"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "981167278749-nvlj6ucpqs2faulkngajh428g9njitn1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfrxPspbpMxp5g-Tuxa3syBr5Oi72iyf4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "981167278749-nvlj6ucpqs2faulkngajh428g9njitn1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "981167278749-jlebsdricudpcmrj7j5kb6rpqnvosla7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.emmet"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:981167278749:android:5a0610efdeacec89ea6274",
+        "android_client_info": {
+          "package_name": "com.fictive.property.home"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "981167278749-up1d5tss5vej9j3744ckl2relbilm579.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.fictive.property.home",
+            "certificate_hash": "0189286d944c93a9d152b45275ed05c13f5ca851"
+          }
+        },
+        {
+          "client_id": "981167278749-nvlj6ucpqs2faulkngajh428g9njitn1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDfrxPspbpMxp5g-Tuxa3syBr5Oi72iyf4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "981167278749-nvlj6ucpqs2faulkngajh428g9njitn1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "981167278749-jlebsdricudpcmrj7j5kb6rpqnvosla7.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.emmet"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

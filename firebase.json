@@ -1,0 +1,30 @@
+{
+    "flutter": {
+        "platforms": {
+            "android": {
+                "default": {
+                    "projectId": "emmet-home",
+                    "appId": "1:981167278749:android:5a0610efdeacec89ea6274",
+                    "fileOutput": "android/app/google-services.json"
+                }
+            },
+            "ios": {
+                "default": {
+                    "projectId": "emmet-home",
+                    "appId": "1:981167278749:ios:3bb7f4895a1d79b4ea6274",
+                    "uploadDebugSymbols": false,
+                    "fileOutput": "ios/Runner/GoogleService-Info.plist"
+                }
+            },
+            "dart": {
+                "lib/firebase_options.dart": {
+                    "projectId": "emmet-home",
+                    "configurations": {
+                        "android": "1:981167278749:android:5a0610efdeacec89ea6274",
+                        "ios": "1:981167278749:ios:3bb7f4895a1d79b4ea6274"
+                    }
+                }
+            }
+        }
+    }
+}
