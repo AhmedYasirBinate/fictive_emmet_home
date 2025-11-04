@@ -63,7 +63,7 @@ class DefaultFirebaseOptions {
     messagingSenderId: '981167278749',
     projectId: 'emmet-home',
     storageBucket: 'emmet-home.firebasestorage.app',
-    androidClientId: '981167278749-up1d5tss5vej9j3744ckl2relbilm579.apps.googleusercontent.com',
+    androidClientId: '981167278749-0t57ts9rk8r2kmisou5g6hfc7ug982qm.apps.googleusercontent.com',
     iosClientId: '981167278749-tkcoimh44tekggf91jp4d0kag14176np.apps.googleusercontent.com',
     iosBundleId: 'com.fictive.property.home',
   );

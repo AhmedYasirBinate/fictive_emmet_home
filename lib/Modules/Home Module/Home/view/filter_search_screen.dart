@@ -50,7 +50,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
           "state": Get.arguments[1],
           "city": Get.arguments[2],
           "region": Get.arguments[3],
-          "date": Get.arguments[4]
+          "date": Get.arguments[4],
         });
       });
     }
@@ -70,87 +70,95 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
       // is_registration: true,
       child: Padding(
         padding: const EdgeInsets.symmetric(
-            horizontal: screeen_padding.screenPadding),
-        child: Consumer<CoreProvider>(builder: (context, val, _) {
-          if (val.filterListState == States.success) {
-            val.initState();
-          }
-          return val.filterListState == States.loading
-              ? const Center(
+          horizontal: screeen_padding.screenPadding,
+        ),
+        child: Consumer<CoreProvider>(
+          builder: (context, val, _) {
+            if (val.filterListState == States.success) {
+              val.initState();
+            }
+            return val.filterListState == States.loading
+                ? const Center(
                   child: CircularProgressIndicator(
                     backgroundColor: AppColors.WHITE_COLOR,
                     color: AppColors.RED_COLOR,
                   ),
                 )
-              : val.filterListPropertyData?.status == 0
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: "No property found",
-                          color: AppColors.BLACK_COLOR.withOpacity(0.5),
-                        ),
-                      ],
-                    )
-                  : ListView.separated(
-                      itemBuilder: (context, index) {
-                        return PropertyDisplayCard(
-                          propertyListModelData:
-                              val.filterListPropertyData?.data?[index],
-                          index: index,
-                          showUserInfo: !AppConstant.is_agent,
-                          ontapMore: () {
-                            Utils.showCustomBottomSheet(
-                                context: context,
-                                bottomSheet: CustomTwoOpetionBottomSheet(
-                                  // is_share: true,
-                                  text1: title == null
-                                      ? AppStrings.SAVE_VIDEO
-                                      : AppStrings.UNSAVE_VIDEO,
-                                  path1: title == null
-                                      ? AssetPaths.SAVE_VIDEO_ICON
-                                      : AssetPaths.UNSAVE_VIDEO_ICON,
-                                  ontap1: () {
-                                    log(title.toString());
-                                    title == AppStrings.SAVED_VIDEO
-                                        ? Toast_Message(
-                                            toastmsg:
-                                                "Video Unsaved Successfully")
-                                        : Toast_Message(
-                                            toastmsg:
-                                                "Video Saved Successfully");
-                                    Get.back();
+                : val.filterListPropertyData?.status == 0
+                ? Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    CustomText(
+                      text: "No property found",
+                      color: AppColors.BLACK_COLOR.withOpacity(0.5),
+                    ),
+                  ],
+                )
+                : ListView.separated(
+                  itemBuilder: (context, index) {
+                    return PropertyDisplayCard(
+                      propertyListModelData:
+                          val.filterListPropertyData?.data?[index],
+                      index: index,
+                      showUserInfo: !AppConstant.is_agent,
+                      ontapMore: () {
+                        Utils.showCustomBottomSheet(
+                          context: context,
+                          bottomSheet: CustomTwoOpetionBottomSheet(
+                            // is_share: true,
+                            text1:
+                                title == null
+                                    ? AppStrings.SAVE_VIDEO
+                                    : AppStrings.UNSAVE_VIDEO,
+                            path1:
+                                title == null
+                                    ? AssetPaths.SAVE_VIDEO_ICON
+                                    : AssetPaths.UNSAVE_VIDEO_ICON,
+                            ontap1: () {
+                              log(title.toString());
+                              title == AppStrings.SAVED_VIDEO
+                                  ? Toast_Message(
+                                    toastmsg: "Video Unsaved Successfully",
+                                  )
+                                  : Toast_Message(
+                                    toastmsg: "Video Saved Successfully",
+                                  );
+                              Get.back();
 
-                                    // showDialog(
-                                    //     barrierDismissible: false,
-                                    //     context: context,
-                                    //     builder: (context) {
-                                    //       return CustomAppExitDialog(
-                                    //           text2: AppStrings.DELETE,
-                                    //           message: AppStrings
-                                    //               .ARE_YOUR_SURE_DELETE_VIDEO,
-                                    //           ontap: () {
-                                    //             Get.back();
-                                    //             Toast_Message(
-                                    //                 toastmsg: "Video Deleted Successfully");
-                                    //           });
-                                    //     });
-                                  },
-                                ));
+                              // showDialog(
+                              //     barrierDismissible: false,
+                              //     context: context,
+                              //     builder: (context) {
+                              //       return CustomAppExitDialog(
+                              //           text2: AppStrings.DELETE,
+                              //           message: AppStrings
+                              //               .ARE_YOUR_SURE_DELETE_VIDEO,
+                              //           ontap: () {
+                              //             Get.back();
+                              //             Toast_Message(
+                              //                 toastmsg: "Video Deleted Successfully");
+                              //           });
+                              //     });
+                            },
+                          ),
+                        );
 
-                            print("object");
-                          },
-                          child: title == null
+                        print("object");
+                      },
+                      child:
+                          title == null
                               ? null
                               : SaveToWatchLaterScreen(is_buttonShow: false),
-                        );
-                      },
-                      separatorBuilder: (context, index) {
-                        return const SizedBox(height: 20);
-                      },
-                      itemCount: val.filterListPropertyData!.data!.length);
-        }),
+                    );
+                  },
+                  separatorBuilder: (context, index) {
+                    return const SizedBox(height: 20);
+                  },
+                  itemCount: val.filterListPropertyData!.data!.length,
+                );
+          },
+        ),
       ),
     );
   }

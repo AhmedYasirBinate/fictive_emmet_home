@@ -25,7 +25,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   debugPrint("Firebase initialization...");
   // await Firebase.initializeApp(
-  //   options: const FirebaseOptions( 
+  //   options: const FirebaseOptions(
   //     apiKey: "AIzaSyB1xdVz96hh_jtpso3IjIxJciVi9Svn5b8",
   //     appId: "1:835569042316:android:25b3ec67d6a301cd814ca9",
   //     messagingSenderId: "835569042316",

@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "981167278749-r7ubkf9rtnnag7jb3aijlg9pedpkm13n.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.emmet",
+            "certificate_hash": "41bee9e37686bb53de9ab0c094c5a2828a506b8c"
+          }
+        },
+        {
           "client_id": "981167278749-nvlj6ucpqs2faulkngajh428g9njitn1.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -50,11 +58,11 @@
       },
       "oauth_client": [
         {
-          "client_id": "981167278749-up1d5tss5vej9j3744ckl2relbilm579.apps.googleusercontent.com",
+          "client_id": "981167278749-0t57ts9rk8r2kmisou5g6hfc7ug982qm.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.fictive.property.home",
-            "certificate_hash": "0189286d944c93a9d152b45275ed05c13f5ca851"
+            "certificate_hash": "41bee9e37686bb53de9ab0c094c5a2828a506b8c"
           }
         },
         {

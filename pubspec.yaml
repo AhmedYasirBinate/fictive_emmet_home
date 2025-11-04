@@ -99,6 +99,7 @@ dependencies:
   # firebase_dynamic_links: ^5.4.8
   # connectivity_plus: ^6.0.3
   connectivity_plus: ^6.1.4
+  map_location_picker: ^1.3.4
   
 # dependency_overrides:
 #   connectivity: null

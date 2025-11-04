@@ -7,7 +7,6 @@ import '../implements/i_authentication.dart';
 import '../models/social_query_model.dart';
 
 class AuthRepo implements IAuthentication {
-  
   @override
   Future<Response?> socialSignIn(SocialQueryModel socialSignin) async =>
       await DioClient().postRequest(

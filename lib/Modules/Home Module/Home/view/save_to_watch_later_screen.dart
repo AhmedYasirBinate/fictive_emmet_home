@@ -21,9 +21,11 @@ import '../../../Auth/bloc/provider/auth_provider.dart';
 class SaveToWatchLaterScreen extends StatefulWidget {
   PropertyListModelData? propertyListModelData;
   bool? is_buttonShow;
-  SaveToWatchLaterScreen(
-      {Key? key, this.is_buttonShow = true, this.propertyListModelData})
-      : super(key: key);
+  SaveToWatchLaterScreen({
+    Key? key,
+    this.is_buttonShow = true,
+    this.propertyListModelData,
+  }) : super(key: key);
 
   @override
   State<SaveToWatchLaterScreen> createState() => _SaveToWatchLaterScreenState();
@@ -50,121 +52,137 @@ class _SaveToWatchLaterScreenState extends State<SaveToWatchLaterScreen> {
     return Scaffold(
       backgroundColor: AppColors.HOME_BACKGROUND_COLOR,
       body: SafeArea(
-        child: Consumer<CoreProvider>(builder: (context, val, _) {
-          return Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: screeen_padding.screenPadding, vertical: 10.h),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Get.back(),
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        child: Image.asset(
-                          AssetPaths.BACK_ICON,
-                          alignment: Alignment.center,
-                          scale: 3.5,
+        child: Consumer<CoreProvider>(
+          builder: (context, val, _) {
+            return Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: screeen_padding.screenPadding,
+                    vertical: 10.h,
+                  ),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Get.back(),
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          child: Image.asset(
+                            AssetPaths.BACK_ICON,
+                            alignment: Alignment.center,
+                            scale: 3.5,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 10.w,
-                    ),
-                    UserAvatar(
+                      SizedBox(width: 10.w),
+                      UserAvatar(
                         radius: 15,
                         userImage:
-                            widget.propertyListModelData?.agentId?.userImage),
-                    SizedBox(width: 10.w),
-                    CustomText(
-                      text:
-                          "${widget.propertyListModelData?.agentId?.firstName ?? ""} ${widget.propertyListModelData?.agentId?.lastName ?? ""}",
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.BLACK_COLOR,
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: screeen_padding.screenPadding),
-                child: Column(
-                  children: [
-                    viedeo_player(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Row(
-                        children: [
-                          CustomText(
-                            text: widget.propertyListModelData?.name ?? "",
-                            fontWeight: FontWeight.w500,
-                          ),
-                          const Spacer(),
-                          CustomText(
-                            text: widget
-                                    .propertyListModelData?.categoryId?.name ??
-                                "",
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.RED_COLOR,
-                          )
-                        ],
+                            widget.propertyListModelData?.agentId?.userImage,
                       ),
-                    ),
-                    CustomText(
-                      text: widget.propertyListModelData?.description ?? "",
-                    ),
-                  ],
+                      SizedBox(width: 10.w),
+                      CustomText(
+                        text:
+                            "${widget.propertyListModelData?.agentId?.firstName ?? ""} ${widget.propertyListModelData?.agentId?.lastName ?? ""}",
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.BLACK_COLOR,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const Spacer(),
-              Padding(
-                padding: const EdgeInsets.all(screeen_padding.screenPadding),
-                child: Builder(builder: (context) {
-                  return Consumer<CoreProvider>(builder: (context, val, _) {
-                    if (val.saveUnsaveVideoState == States.success) {
-                      Future.delayed(const Duration(milliseconds: 50))
-                          .then((value) {
-                        // Get.back();
-                        if (widget.propertyListModelData!.isSaved == 0) {
-                          widget.propertyListModelData!.isSaved = 1;
-                        } else {
-                          widget.propertyListModelData!.isSaved = 0;
-                          // val.savedVideosListModelData?.data
-                          //     ?.remove(widget.propertyListModelData!);
-                        }
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: screeen_padding.screenPadding,
+                  ),
+                  child: Column(
+                    children: [
+                      viedeo_player(),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Row(
+                          children: [
+                            CustomText(
+                              text: widget.propertyListModelData?.name ?? "",
+                              fontWeight: FontWeight.w500,
+                            ),
+                            const Spacer(),
+                            CustomText(
+                              text:
+                                  widget
+                                      .propertyListModelData
+                                      ?.categoryId
+                                      ?.name ??
+                                  "",
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.RED_COLOR,
+                            ),
+                          ],
+                        ),
+                      ),
+                      CustomText(
+                        text: widget.propertyListModelData?.description ?? "",
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                Padding(
+                  padding: const EdgeInsets.all(screeen_padding.screenPadding),
+                  child: Builder(
+                    builder: (context) {
+                      return Consumer<CoreProvider>(
+                        builder: (context, val, _) {
+                          if (val.saveUnsaveVideoState == States.success) {
+                            Future.delayed(
+                              const Duration(milliseconds: 50),
+                            ).then((value) {
+                              // Get.back();
+                              if (widget.propertyListModelData!.isSaved == 0) {
+                                widget.propertyListModelData!.isSaved = 1;
+                              } else {
+                                widget.propertyListModelData!.isSaved = 0;
+                                // val.savedVideosListModelData?.data
+                                //     ?.remove(widget.propertyListModelData!);
+                              }
 
-                        Get.back();
-                        val.initState();
-                      });
-                    }
-                    return val.saveUnsaveVideoState == States.loading
-                        ? Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: const [
-                              CircularProgressIndicator(
-                                backgroundColor: AppColors.WHITE_COLOR,
-                                color: AppColors.RED_COLOR,
+                              Get.back();
+                              val.initState();
+                            });
+                          }
+                          return val.saveUnsaveVideoState == States.loading
+                              ? const Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  CircularProgressIndicator(
+                                    backgroundColor: AppColors.WHITE_COLOR,
+                                    color: AppColors.RED_COLOR,
+                                  ),
+                                ],
                               )
-                            ],
-                          )
-                        : CustomButton(
-                            onclick: () {
-                              val.saveUnsaveVideo({
-                                "property_id": widget.propertyListModelData!.Id,
-                                "agent_id": authProvider!.userdata!.data!.Id
-                              });
-                            },
-                            text: widget.propertyListModelData!.isSaved == 1
-                                ? "Unsave"
-                                : "Save to watch later");
-                  });
-                }),
-              ),
-            ],
-          );
-        }),
+                              : CustomButton(
+                                onclick: () {
+                                  val.saveUnsaveVideo({
+                                    "property_id":
+                                        widget.propertyListModelData!.Id,
+                                    "agent_id":
+                                        authProvider!.userdata!.data!.Id,
+                                  });
+                                },
+                                text:
+                                    widget.propertyListModelData!.isSaved == 1
+                                        ? "Unsave"
+                                        : "Save to watch later",
+                              );
+                        },
+                      );
+                    },
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
       ),
 
       // bottomNavigationBar: ,
@@ -173,24 +191,29 @@ class _SaveToWatchLaterScreenState extends State<SaveToWatchLaterScreen> {
 
   Widget viedeo_player() {
     return Container(
-        height: 0.25.sh,
-        width: 1.sw,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-        child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: VideoPlayer(
-              videoPath: dotenv.get("IMAGE_URL") +
-                  widget.propertyListModelData!.videos![0]!,
-            )));
+      height: 0.25.sh,
+      width: 1.sw,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: VideoPlayer(
+          videoPath:
+              dotenv.get("IMAGE_URL") +
+              widget.propertyListModelData!.videos![0]!,
+        ),
+      ),
+    );
   }
 }
 
 class SaveToWatchLaterGroupPostScreen extends StatefulWidget {
   GroupPostsModelData? propertyListModelData;
   bool? is_buttonShow;
-  SaveToWatchLaterGroupPostScreen(
-      {Key? key, this.is_buttonShow = true, this.propertyListModelData})
-      : super(key: key);
+  SaveToWatchLaterGroupPostScreen({
+    Key? key,
+    this.is_buttonShow = true,
+    this.propertyListModelData,
+  }) : super(key: key);
 
   @override
   State<SaveToWatchLaterGroupPostScreen> createState() =>
@@ -221,125 +244,132 @@ class _SaveToWatchLaterGroupPostScreenState
     return Scaffold(
       backgroundColor: AppColors.HOME_BACKGROUND_COLOR,
       body: SafeArea(
-        child: Consumer<CoreProvider>(builder: (context, val, _) {
-          return Column(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(
-                    horizontal: screeen_padding.screenPadding, vertical: 10.h),
-                child: Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () => Get.back(),
-                      child: Container(
-                        padding: const EdgeInsets.all(10),
-                        child: Image.asset(
-                          AssetPaths.BACK_ICON,
-                          alignment: Alignment.center,
-                          scale: 3.5,
+        child: Consumer<CoreProvider>(
+          builder: (context, val, _) {
+            return Column(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: screeen_padding.screenPadding,
+                    vertical: 10.h,
+                  ),
+                  child: Row(
+                    children: [
+                      GestureDetector(
+                        onTap: () => Get.back(),
+                        child: Container(
+                          padding: const EdgeInsets.all(10),
+                          child: Image.asset(
+                            AssetPaths.BACK_ICON,
+                            alignment: Alignment.center,
+                            scale: 3.5,
+                          ),
                         ),
                       ),
-                    ),
-                    SizedBox(
-                      width: 10.w,
-                    ),
-                    UserAvatar(
+                      SizedBox(width: 10.w),
+                      UserAvatar(
                         radius: 15,
                         userImage:
-                            widget.propertyListModelData?.agentId?.userImage),
-                    SizedBox(width: 10.w),
-                    CustomText(
-                      text:
-                          "${widget.propertyListModelData?.agentId?.firstName ?? ""} ${widget.propertyListModelData?.agentId?.lastName ?? ""}",
-                      fontWeight: FontWeight.w500,
-                      color: AppColors.BLACK_COLOR,
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                    horizontal: screeen_padding.screenPadding),
-                child: Column(
-                  children: [
-                    viedeo_player(),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 12),
-                      child: Row(
-                        children: [
-                          CustomText(
-                            text: widget.propertyListModelData?.name ?? "",
-                            fontWeight: FontWeight.w500,
-                          ),
-                          const Spacer(),
-                          CustomText(
-                            text: widget
-                                    .propertyListModelData?.categoryId?.name ??
-                                "",
-                            fontWeight: FontWeight.w500,
-                            color: AppColors.RED_COLOR,
-                          )
-                        ],
+                            widget.propertyListModelData?.agentId?.userImage,
                       ),
-                    ),
-                    CustomText(
-                      text: widget.propertyListModelData?.description ?? "",
-                    ),
-                  ],
+                      SizedBox(width: 10.w),
+                      CustomText(
+                        text:
+                            "${widget.propertyListModelData?.agentId?.firstName ?? ""} ${widget.propertyListModelData?.agentId?.lastName ?? ""}",
+                        fontWeight: FontWeight.w500,
+                        color: AppColors.BLACK_COLOR,
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              const Spacer(),
-              // Visibility(
-              //   visible: widget.is_buttonShow!,
-              //   child: Padding(
-              //     padding: const EdgeInsets.all(screeen_padding.screenPadding),
-              //     child: Builder(builder: (context) {
-              //       return Consumer<CoreProvider>(builder: (context, val, _) {
-              //         if (val.saveUnsaveVideoState == States.success) {
-              //           Future.delayed(const Duration(milliseconds: 50))
-              //               .then((value) {
-              //             // Get.back();
-              //             // if (widget.propertyListModelData!.isSaved == 0) {
-              //             //   widget.propertyListModelData!.isSaved = 1;
-              //             // } else {
-              //             //   widget.propertyListModelData!.isSaved = 0;
-              //             // }
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: screeen_padding.screenPadding,
+                  ),
+                  child: Column(
+                    children: [
+                      viedeo_player(),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Row(
+                          children: [
+                            CustomText(
+                              text: widget.propertyListModelData?.name ?? "",
+                              fontWeight: FontWeight.w500,
+                            ),
+                            const Spacer(),
+                            CustomText(
+                              text:
+                                  widget
+                                      .propertyListModelData
+                                      ?.categoryId
+                                      ?.name ??
+                                  "",
+                              fontWeight: FontWeight.w500,
+                              color: AppColors.RED_COLOR,
+                            ),
+                          ],
+                        ),
+                      ),
+                      CustomText(
+                        text: widget.propertyListModelData?.description ?? "",
+                      ),
+                    ],
+                  ),
+                ),
+                const Spacer(),
+                // Visibility(
+                //   visible: widget.is_buttonShow!,
+                //   child: Padding(
+                //     padding: const EdgeInsets.all(screeen_padding.screenPadding),
+                //     child: Builder(builder: (context) {
+                //       return Consumer<CoreProvider>(builder: (context, val, _) {
+                //         if (val.saveUnsaveVideoState == States.success) {
+                //           Future.delayed(const Duration(milliseconds: 50))
+                //               .then((value) {
+                //             // Get.back();
+                //             // if (widget.propertyListModelData!.isSaved == 0) {
+                //             //   widget.propertyListModelData!.isSaved = 1;
+                //             // } else {
+                //             //   widget.propertyListModelData!.isSaved = 0;
+                //             // }
 
-              //             val.savedVideosListModelData?.data
-              //                 ?.remove(widget.propertyListModelData!);
-              //             Get.back();
-              //             val.initState();
-              //           });
-              //         }
-              //         return val.saveUnsaveVideoState == States.loading
-              //             ? Row(
-              //                 mainAxisAlignment: MainAxisAlignment.center,
-              //                 crossAxisAlignment: CrossAxisAlignment.center,
-              //                 children: const [
-              //                   CircularProgressIndicator(
-              //                     backgroundColor: AppColors.WHITE_COLOR,
-              //                     color: AppColors.RED_COLOR,
-              //                   )
-              //                 ],
-              //               )
-              //             : CustomButton(
-              //                 onclick: () {
-              //                   val.saveUnsaveVideo({
-              //                     "property_id":
-              //                         widget.propertyListModelData!.Id,
-              //                     "agent_id": authProvider!.userdata!.data!.Id
-              //                   });
-              //                 },
-              //                 text: widget.propertyListModelData!.isSaved == 1
-              //                     ? "Unsave"
-              //                     : "Save to watch later");
-              //       });
-              //     }),
-              //   ),
-              // ),
-            ],
-          );
-        }),
+                //             val.savedVideosListModelData?.data
+                //                 ?.remove(widget.propertyListModelData!);
+                //             Get.back();
+                //             val.initState();
+                //           });
+                //         }
+                //         return val.saveUnsaveVideoState == States.loading
+                //             ? Row(
+                //                 mainAxisAlignment: MainAxisAlignment.center,
+                //                 crossAxisAlignment: CrossAxisAlignment.center,
+                //                 children: const [
+                //                   CircularProgressIndicator(
+                //                     backgroundColor: AppColors.WHITE_COLOR,
+                //                     color: AppColors.RED_COLOR,
+                //                   )
+                //                 ],
+                //               )
+                //             : CustomButton(
+                //                 onclick: () {
+                //                   val.saveUnsaveVideo({
+                //                     "property_id":
+                //                         widget.propertyListModelData!.Id,
+                //                     "agent_id": authProvider!.userdata!.data!.Id
+                //                   });
+                //                 },
+                //                 text: widget.propertyListModelData!.isSaved == 1
+                //                     ? "Unsave"
+                //                     : "Save to watch later");
+                //       });
+                //     }),
+                //   ),
+                // ),
+              ],
+            );
+          },
+        ),
       ),
 
       // bottomNavigationBar: ,
@@ -348,14 +378,17 @@ class _SaveToWatchLaterGroupPostScreenState
 
   Widget viedeo_player() {
     return Container(
-        height: 0.25.sh,
-        width: 1.sw,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
-        child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: VideoPlayer(
-              videoPath: dotenv.get("IMAGE_URL") +
-                  widget.propertyListModelData!.videos![0]!,
-            )));
+      height: 0.25.sh,
+      width: 1.sw,
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: VideoPlayer(
+          videoPath:
+              dotenv.get("IMAGE_URL") +
+              widget.propertyListModelData!.videos![0]!,
+        ),
+      ),
+    );
   }
 }

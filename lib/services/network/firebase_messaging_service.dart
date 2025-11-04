@@ -42,6 +42,13 @@ class FirebaseMessagingService {
       importance: Importance.high,
     );
 
+    // ✅ iOS-specific initialization
+    const iosChannel = DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
+
     await _flutterLocalNotificationsPlugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
@@ -49,7 +56,10 @@ class FirebaseMessagingService {
         ?.createNotificationChannel(androidChannel);
 
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const initSettings = InitializationSettings(android: androidInit);
+    const initSettings = InitializationSettings(
+      android: androidInit,
+      iOS: iosChannel,
+    );
     await _flutterLocalNotificationsPlugin.initialize(initSettings);
   }
 

@@ -1,4 +1,4 @@
-// ignore_for_file: use_build_context_synchronously
+// ignore_for_file: use_build_context_synchronously, non_constant_identifier_names
 
 import 'dart:async';
 import 'dart:developer';
@@ -8,11 +8,9 @@ import 'package:emmet/services/network/listeners.dart';
 import 'package:emmet/services/network/shared_preference.dart';
 import 'package:emmet/utils/network_strings.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get/get.dart' as g;
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-import '../../Widgets/toast_dialogs_sheet/toast.dart';
 import '../../utils/Routes/app_routes.dart';
 import '../../utils/app_constant.dart';
 import '../../utils/utils.dart';
@@ -74,7 +72,7 @@ class DioClient {
     if (await _connectivityManager!.isInternetConnected()) {
       try {
         /* 
-        print(
+        debugPrint(
             "sending Params: ${BASE_URL + endPoint!}$queryParameters"); */
         response = await _dio?.get(
           endPoint != null ? BASE_URL + endPoint : BASE_URL,
@@ -129,7 +127,7 @@ class DioClient {
   }) async {
     Response? response;
     if (await _connectivityManager!.isInternetConnected()) {
-      print("sending Params: $data");
+      debugPrint("sending Params: $data");
       try {
         response = await _dio?.post(
           BASE_URL + endPoint!,
@@ -152,7 +150,7 @@ class DioClient {
         );
       } on TimeoutException catch (e) {
         _onTimeOut(message: e.message, responseListener: responseListener);
-        print("$endPoint TimeOut: ${e.message!}");
+        debugPrint("$endPoint TimeOut: ${e.message!}");
       } on DioException catch (e) {
         log("Dio Error:${e.response.toString()}");
         _validateException(
@@ -190,7 +188,7 @@ class DioClient {
   }) async {
     Response? response;
     if (await _connectivityManager!.isInternetConnected()) {
-      log("Post Response: " + SharedPreference().getBearerToken().toString());
+      log("Post Response: ${SharedPreference().getBearerToken()}");
       try {
         response = await _dio?.post(
           BASE_URL + endPoint!,
@@ -206,8 +204,8 @@ class DioClient {
         log("Post Response: $response");
       } on TimeoutException catch (e) {
         _onTimeOut(message: e.message, responseListener: responseListener);
-        print("$endPoint TimeOut: ${e.message!}");
-      } on DioError catch (e) {
+        debugPrint("$endPoint TimeOut: ${e.message!}");
+      } on DioException catch (e) {
         log("Dio Error:${e.response.toString()}");
         _validateException(
           response: e.response,
@@ -254,7 +252,7 @@ class DioClient {
             sendTimeout: const Duration(seconds: 20),
           ),
         );
-        print(response);
+        debugPrint(response.toString());
         validateResponse(
           response: response,
           responseListener: responseListener,
@@ -263,8 +261,8 @@ class DioClient {
         );
       } on TimeoutException catch (e) {
         _onTimeOut(message: e.message, responseListener: responseListener);
-        print("$endPoint TimeOut: ${e.message!}");
-      } on DioError catch (e) {
+        debugPrint("$endPoint TimeOut: ${e.message!}");
+      } on DioException catch (e) {
         _validateException(
           response: e.response,
           context: context,
@@ -273,7 +271,7 @@ class DioClient {
           isToast: isToast,
           isErrorToast: isErrorToast,
         );
-        print("$endPoint Dio: ${e.message}");
+        debugPrint("$endPoint Dio: ${e.message}");
       }
     } else {
       _noInternetConnection(responseListener: responseListener);
@@ -298,10 +296,10 @@ class DioClient {
     Response? response;
     if (await _connectivityManager!.isInternetConnected()) {
       try {
-        // print("abcded" + queryParameters.toString());
-        print("query" + BASE_URL + endPoint! + deleteId);
+        // debugPrint("abcded" + queryParameters.toString());
+        debugPrint(BASE_URL + endPoint! + deleteId);
         response = await _dio!.delete(
-          BASE_URL + endPoint! + deleteId,
+          BASE_URL + endPoint + deleteId,
           // queryParameters: queryParameters?['property_id'],
           cancelToken: _cancelToken,
           options: Options(
@@ -309,10 +307,10 @@ class DioClient {
             sendTimeout: const Duration(seconds: 20),
           ),
         );
-        print("respondi$response");
+        debugPrint("respondi$response");
       } on TimeoutException catch (e) {
         _onTimeOut(message: e.message, responseListener: responseListener);
-        print("$endPoint TimeOut: ${e.message!}");
+        debugPrint("$endPoint TimeOut: ${e.message!}");
       } on DioException catch (e) {
         _validateException(
           response: e.response,
@@ -322,8 +320,8 @@ class DioClient {
           isToast: isToast,
           isErrorToast: isErrorToast,
         );
-        print("$endPoint Dio: ${e.message}");
-        print("error Dio: ${e.error}");
+        debugPrint("$endPoint Dio: ${e.message}");
+        debugPrint("error Dio: ${e.error}");
         rethrow;
       }
     } else {
@@ -349,7 +347,7 @@ class DioClient {
     Response? response;
     if (await _connectivityManager!.isInternetConnected()) {
       try {
-        print("abcded" + queryParameters.toString());
+        debugPrint("abcded$queryParameters");
         response = await _dio!.delete(
           BASE_URL + endPoint!,
           // queryParameters: queryParameters?['property_id'],
@@ -359,10 +357,10 @@ class DioClient {
             sendTimeout: const Duration(seconds: 20),
           ),
         );
-        print("respondi$response");
+        debugPrint("respondi$response");
       } on TimeoutException catch (e) {
         _onTimeOut(message: e.message, responseListener: responseListener);
-        print("$endPoint TimeOut: ${e.message!}");
+        debugPrint("$endPoint TimeOut: ${e.message!}");
       } on DioException catch (e) {
         _validateException(
           response: e.response,
@@ -372,8 +370,8 @@ class DioClient {
           isToast: isToast,
           isErrorToast: isErrorToast,
         );
-        print("$endPoint Dio: ${e.message}");
-        print("error Dio: ${e.error}");
+        debugPrint("$endPoint Dio: ${e.message}");
+        debugPrint("error Dio: ${e.error}");
         rethrow;
       }
     } else {
@@ -386,6 +384,7 @@ class DioClient {
   _setHeader({bool? isHeaderRequire}) {
     if (isHeaderRequire == true) {
       String? token = SharedPreference().getBearerToken();
+      debugPrint("Bearer token is: $token");
       return {
         'Accept': NetworkStrings.ACCEPT,
         'Authorization': "Bearer $token",
@@ -403,7 +402,7 @@ class DioClient {
     bool isErrorToast = true,
     VoidCallback? onFailure,
   }) {
-    print("exception m agya h ");
+    debugPrint("exception m agya h ");
     if (onFailure != null) {
       onFailure();
     }
@@ -413,7 +412,7 @@ class DioClient {
         message: response?.data["message"] ?? NetworkStrings.BAD_REQUEST_CODE,
       );
     } else if (response?.statusCode == NetworkStrings.UNAUTHORIZED_CODE) {
-      print("unauthoirzed user ");
+      debugPrint("unauthoirzed user ");
       Utils.showToast(message: response?.data["message"] ?? "");
       SharedPreference().clear();
       AppConstant.is_agent = false;
@@ -437,13 +436,13 @@ class DioClient {
     bool message = false,
     bool istoast = true,
   }) async {
-    log(" validateResponse :${response?.data}");
+    Utils().prettyPrintJson(" validateResponse :${response?.data}");
     if (response != null) {
       var jsonResponse = response.data;
       log(" response:$jsonResponse");
       if (jsonResponse != null) {
         if (response.statusCode == NetworkStrings.SUCCESS_CODE) {
-          print("ismein hai : ${response.statusCode}");
+          debugPrint("ismein hai : ${response.statusCode}");
 
           istoast ? Utils.showToast(message: jsonResponse['message']) : null;
           if (jsonResponse['status'] == NetworkStrings.API_SUCCESS_STATUS) {
@@ -470,7 +469,7 @@ class DioClient {
             }
           }
         } else {
-          print("200 nh hai @@@@@@@@@@@@@@@@@@@@@@@@@@@@");
+          debugPrint("200 nh hai @@@@@@@@@@@@@@@@@@@@@@@@@@@@");
           if (responseListener != null) {
             responseListener.onFailure(response: jsonResponse);
           }

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 // import 'package:file_picker/file_picker.dart';
 import 'package:emmet/Widgets/toast_dialogs_sheet/image_picker_bottom_sheet.dart';
@@ -24,6 +25,12 @@ class Utils {
         return ImagePickerBottomSheet(setFile: setFile);
       },
     );
+  }
+
+  void prettyPrintJson(dynamic jsonObject) {
+    const encoder = JsonEncoder.withIndent('  '); // 2-space indentation
+    final prettyString = encoder.convert(jsonObject);
+    debugPrint(prettyString);
   }
 
   static void showCustomBottomSheet({
@@ -106,7 +113,7 @@ class Utils {
         //   CropAspectRatioPreset.ratio4x3,
         //   CropAspectRatioPreset.ratio16x9,
         // ],
-        aspectRatio: CropAspectRatio(ratioX:  1, ratioY: 1),
+        aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
         uiSettings: [
           AndroidUiSettings(
             toolbarTitle: "Home",
