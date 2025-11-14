@@ -63,10 +63,10 @@ class SignInWithPhoneFormWidget extends StatelessWidget {
       }
 
       return val.phoneState == States.loading
-          ? Row(
+          ? const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: const [
+              children: [
                 CircularProgressIndicator(
                   backgroundColor: AppColors.WHITE_COLOR,
                   color: AppColors.RED_COLOR,

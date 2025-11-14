@@ -1,7 +1,6 @@
 import 'package:emmet/Modules/Home%20Module/Groups/models/groups_post_model.dart';
 import 'package:emmet/Modules/Home%20Module/Groups/widget/post_detail_screen.dart';
 import 'package:emmet/Modules/Home%20Module/Home/view/save_to_watch_later_screen.dart';
-import 'package:emmet/Modules/Home%20Module/Home/view/property_details_screen.dart';
 
 import 'package:emmet/Widgets/text_widgets/rich_text_widget.dart';
 import 'package:emmet/Widgets/text_widgets/text_widget.dart';

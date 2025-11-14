@@ -29,7 +29,7 @@ class _ReportCancelPostDialogState extends State<ReportCancelPostDialog> {
   @override
   void initState() {
     // TODO: implement initState
-    print("huzaifa" + widget.reportUserId.toString());
+    print("huzaifa${widget.reportUserId}");
     super.initState();
   }
 
@@ -43,7 +43,7 @@ class _ReportCancelPostDialogState extends State<ReportCancelPostDialog> {
     return CustomDialogs(
         Heading: widget.title,
         child: Padding(
-          padding: EdgeInsets.all(20),
+          padding: const EdgeInsets.all(20),
           child: Form(
             key: gkey,
             child: Column(
@@ -58,7 +58,7 @@ class _ReportCancelPostDialogState extends State<ReportCancelPostDialog> {
                 Consumer<CoreProvider>(builder: (context, val, _) {
                   if (val.reportUserState == States.success) {
                     val.initState();
-                    Future.delayed(Duration(milliseconds: 50)).then((value) {
+                    Future.delayed(const Duration(milliseconds: 50)).then((value) {
                       val.myClientsData!.data!.removeWhere(
                           (element) => element!.Id == widget.reportUserId);
                       Get.back();
@@ -98,7 +98,7 @@ class _ReportCancelPostDialogState extends State<ReportCancelPostDialog> {
       child: CustomTextField(
           // is_hint: true,
           // filled: true,
-          fillColor: Color.fromARGB(255, 237, 235, 235),
+          fillColor: const Color.fromARGB(255, 237, 235, 235),
           hint: widget.hinttext ?? "",
           // textColor: AppColors.BLACK_COLOR,
           // borderRadius: 15,

@@ -56,7 +56,7 @@ class CustomTwoOpetionBottomSheet extends StatelessWidget {
               text2 != null
                   ? rowWidget(title: text2, assetpath: path2, ontap: ontap2)
                   : const SizedBox.shrink(),
-              SizedBox(height: 10,),
+              const SizedBox(height: 10,),
               context.read<AuthProvider>().userdata!.data!.role=="agent"  ? shareWidget() : const SizedBox.shrink()
             ],
           ),

@@ -59,7 +59,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
               : ListView.builder(
                   itemCount: val.notificationsModelData?.data?.length ?? 0,
                   itemBuilder: (_, index) {
-                    print("before index" + index.toString());
+                    print("before index$index");
                     // bool isSameDate = false;
                     // final DateTime date = dummyNoteList[index].timeStamp;
                     // if (index == 0) {

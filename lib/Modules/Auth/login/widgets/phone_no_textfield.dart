@@ -83,7 +83,7 @@ class PhoneNumberTextField extends StatelessWidget {
       ),
       onChanged: onChanged,
       onCountryChanged: (country) {
-        print('Country changed to: ' + country.dialCode);
+        print('Country changed to: ${country.dialCode}');
       },
     );
   }

@@ -106,7 +106,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderSide: const BorderSide(color: AppColors.RED_COLOR)),
           contentPadding: widget.prefxicon == null
               ? EdgeInsets.all(15.sp)
-              : widget.contentPadding ?? null,
+              : widget.contentPadding,
           hintText: widget.hint,
           // hintStyle: TextStyle(
           //     color: widget.hintColor ?? AppColors.GREY_COLOR, fontSize: 15),
@@ -147,9 +147,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
                   onTap: widget.onclick,
                   child: Container(
                       height: 15,
-                      margin: EdgeInsets.symmetric(vertical: 5),
+                      margin: const EdgeInsets.symmetric(vertical: 5),
                       decoration: widget.suffix_divider == true
-                          ? BoxDecoration(
+                          ? const BoxDecoration(
                               border: Border(
                                   left:
                                       BorderSide(color: AppColors.BLACK_COLOR)))

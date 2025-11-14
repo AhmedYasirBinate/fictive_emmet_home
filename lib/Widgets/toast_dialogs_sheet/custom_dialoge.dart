@@ -1,6 +1,3 @@
-import 'package:emmet/Widgets/Check%20Box/custom_checkbox.dart';
-import 'package:emmet/Widgets/text_fields/custom_text_field.dart';
-import 'package:emmet/Widgets/text_widgets/text_widget.dart';
 import 'package:emmet/utils/app_color.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';

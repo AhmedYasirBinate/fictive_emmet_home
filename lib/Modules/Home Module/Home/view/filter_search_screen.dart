@@ -26,7 +26,7 @@ import '../../../data/core_module/provider/core_provider.dart';
 import '../model/property_list_model.dart';
 
 class FilterSearchScreen extends StatefulWidget {
-  FilterSearchScreen({Key? key}) : super(key: key);
+  const FilterSearchScreen({Key? key}) : super(key: key);
 
   @override
   State<FilterSearchScreen> createState() => _FilterSearchScreenState();
@@ -155,7 +155,7 @@ class _FilterSearchScreenState extends State<FilterSearchScreen> {
                   separatorBuilder: (context, index) {
                     return const SizedBox(height: 20);
                   },
-                  itemCount: val.filterListPropertyData!.data!.length,
+                  itemCount: val.filterListPropertyData?.data?.length ?? 0,
                 );
           },
         ),

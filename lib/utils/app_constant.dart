@@ -77,7 +77,7 @@ class AppConstant {
     };
     try {
       List? addressInArray = prediction?.split(",");
-      print("Address in array:${addressInArray}");
+      print("Address in array:$addressInArray");
       String address = "";
       if (addressInArray != null) {
         if (addressInArray.length == 1) {
@@ -94,7 +94,7 @@ class AppConstant {
         }
       }
     } catch (e) {
-      print("error:${e}");
+      print("error:$e");
     }
     return addressDetail;
   }

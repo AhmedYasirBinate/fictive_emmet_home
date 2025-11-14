@@ -16,7 +16,7 @@ class ProfilePictureWidget extends StatelessWidget {
   double? size, borderWidth;
   String? assetPath;
 
-  ProfilePictureWidget({
+  ProfilePictureWidget({super.key, 
     this.profileImage,
     this.setFile,
     this.profileImageUrl,

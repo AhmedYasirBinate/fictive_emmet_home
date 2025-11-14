@@ -26,7 +26,7 @@ import 'add_new_member_screen.dart';
 
 ///Group Members Screen
 class GroupMembersScreen extends StatefulWidget {
-  GroupMembersScreen({
+  const GroupMembersScreen({
     Key? key,
   }) : super(key: key);
 
@@ -110,7 +110,7 @@ class _GroupMembersScreenState extends State<GroupMembersScreen> {
                                           }
                                           return val.removeMemberState ==
                                                   States.loading
-                                              ? Center(
+                                              ? const Center(
                                                   child: Row(
                                                     mainAxisAlignment:
                                                         MainAxisAlignment
@@ -118,7 +118,7 @@ class _GroupMembersScreenState extends State<GroupMembersScreen> {
                                                     crossAxisAlignment:
                                                         CrossAxisAlignment
                                                             .center,
-                                                    children: const [
+                                                    children: [
                                                       CircularProgressIndicator(
                                                         backgroundColor:
                                                             AppColors

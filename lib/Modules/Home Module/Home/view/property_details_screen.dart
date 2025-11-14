@@ -270,7 +270,7 @@ class _PropertyDetailsState extends State<PropertyDetails> {
                           )
                         ],
                       )
-                    : SizedBox();
+                    : const SizedBox();
           }),
         ),
       ),

@@ -1,7 +1,7 @@
+import 'dart:io';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-
 import 'app_notification_data.dart';
 
 class FirebaseMessagingService {
@@ -21,19 +21,55 @@ class FirebaseMessagingService {
     return _instance!;
   }
 
+  /// ✅ Get Firebase Messaging Token (handles iOS APNs)
   Future<String?> getToken() async {
-    return await _firebaseMessaging?.getToken();
+    if (Platform.isIOS) {
+      // Request permissions first
+      NotificationSettings settings = await _firebaseMessaging!
+          .requestPermission(alert: true, badge: true, sound: true);
+
+      debugPrint('🔔 Notification permission: ${settings.authorizationStatus}');
+
+      if (settings.authorizationStatus != AuthorizationStatus.authorized) {
+        debugPrint('❌ Notification permission not granted.');
+        return null;
+      }
+
+      // Ensure app registers for remote notifications
+      await _firebaseMessaging!.setAutoInitEnabled(true);
+
+      // Wait for APNs token (required for iOS)
+      String? apnsToken;
+      int retries = 0;
+      do {
+        apnsToken = await _firebaseMessaging!.getAPNSToken();
+        if (apnsToken == null) {
+          await Future.delayed(const Duration(milliseconds: 300));
+        }
+        retries++;
+      } while (apnsToken == null && retries < 10);
+
+      if (apnsToken == null) {
+        debugPrint("⚠️ APNs token not set yet. Could not fetch FCM token.");
+        return null;
+      } else {
+        debugPrint("🍎 APNs token available: $apnsToken");
+      }
+    }
+
+    // Once APNs is ready (or on Android), get FCM token
+    final token = await _firebaseMessaging!.getToken();
+    debugPrint("🔥 FCM token: $token");
+    return token;
   }
 
-  /// Initialize notification permissions and channel
+  /// 🔧 Initialize notification settings
   Future<void> initializeNotificationSettings() async {
-    final settings = await _firebaseMessaging!.requestPermission(
+    await _firebaseMessaging!.requestPermission(
       alert: true,
       badge: true,
       sound: true,
     );
-
-    debugPrint('🔔 Notification permission: ${settings.authorizationStatus}');
 
     const androidChannel = AndroidNotificationChannel(
       'high_importance_channel',
@@ -42,8 +78,7 @@ class FirebaseMessagingService {
       importance: Importance.high,
     );
 
-    // ✅ iOS-specific initialization
-    const iosChannel = DarwinInitializationSettings(
+    const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: true,
       requestBadgePermission: true,
       requestSoundPermission: true,
@@ -58,12 +93,12 @@ class FirebaseMessagingService {
     const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
     const initSettings = InitializationSettings(
       android: androidInit,
-      iOS: iosChannel,
+      iOS: iosSettings,
     );
     await _flutterLocalNotificationsPlugin.initialize(initSettings);
   }
 
-  /// Foreground notifications
+  /// 🟢 Foreground notifications
   void foregroundNotification() {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) async {
       debugPrint('📨 Foreground message: ${message.data}');
@@ -73,7 +108,6 @@ class FirebaseMessagingService {
         notificationData: message.data,
       );
 
-      // 🔹 Show local notification
       if (message.notification != null) {
         final notification = message.notification!;
         const androidDetails = AndroidNotificationDetails(
@@ -85,7 +119,6 @@ class FirebaseMessagingService {
           icon: '@mipmap/ic_launcher',
         );
         const details = NotificationDetails(android: androidDetails);
-
         await _flutterLocalNotificationsPlugin.show(
           notification.hashCode,
           notification.title,
@@ -97,7 +130,7 @@ class FirebaseMessagingService {
     });
   }
 
-  /// When app in background but not killed
+  /// 🟡 Background notification tap
   void backgroundTapNotification() {
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       debugPrint('📬 Background tap: ${message.data}');
@@ -109,7 +142,7 @@ class FirebaseMessagingService {
     });
   }
 
-  /// When app is terminated and notification is tapped
+  /// 🔴 App terminated notification tap
   Future<void> terminateTapNotification() async {
     final RemoteMessage? message =
         await _firebaseMessaging!.getInitialMessage();

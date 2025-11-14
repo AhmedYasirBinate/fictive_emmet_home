@@ -12,7 +12,7 @@ class RichTextWidget extends StatelessWidget {
   final bool isSubTextUnderline;
 
   RichTextWidget(
-      {this.text,
+      {super.key, this.text,
       this.fontWeight,
       this.subText,
       this.onSubTextPress,

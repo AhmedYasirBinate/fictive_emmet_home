@@ -258,7 +258,7 @@ class _GroupScreenState extends State<GroupScreen> {
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: CustomText(text: myGroupModelData?.categoryId?.name ?? ''),
+              child: CustomText(text: myGroupModelData.categoryId?.name ?? ''),
             ),
             IconButton(
               onPressed: onMenuTap,
@@ -312,10 +312,10 @@ class _GroupScreenClientState extends State<GroupScreenClient> {
         child: Consumer<CoreProvider>(
           builder: (context, val, _) {
             return val.joinedGroupMembersListState == States.loading
-                ? Row(
+                ? const Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
-                  children: const [
+                  children: [
                     CircularProgressIndicator(
                       backgroundColor: AppColors.WHITE_COLOR,
                       color: AppColors.RED_COLOR,
@@ -468,12 +468,12 @@ class _GroupScreenClientState extends State<GroupScreenClient> {
                                       }
                                       return val.leaveGroupState ==
                                               States.loading
-                                          ? Row(
+                                          ? const Row(
                                             mainAxisAlignment:
                                                 MainAxisAlignment.center,
                                             crossAxisAlignment:
                                                 CrossAxisAlignment.center,
-                                            children: const [
+                                            children: [
                                               CircularProgressIndicator(
                                                 backgroundColor:
                                                     AppColors.WHITE_COLOR,
@@ -567,7 +567,7 @@ class _GroupScreenClientState extends State<GroupScreenClient> {
                               fit: BoxFit.cover,
                               image: NetworkImage(
                                 dotenv.get("IMAGE_URL") +
-                                    joinedGroupsListModelData!.groupImage!,
+                                    joinedGroupsListModelData.groupImage!,
                               ),
                             )
                             : const DecorationImage(
@@ -598,7 +598,7 @@ class _GroupScreenClientState extends State<GroupScreenClient> {
             const SizedBox(width: 10),
             Expanded(
               child: CustomText(
-                text: joinedGroupsListModelData?.categoryId?.name ?? "",
+                text: joinedGroupsListModelData.categoryId?.name ?? "",
               ),
             ),
             IconButton(

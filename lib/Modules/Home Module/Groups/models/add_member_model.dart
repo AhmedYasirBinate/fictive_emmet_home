@@ -35,9 +35,9 @@ class AddMembermodel {
     if (userIds != null) {
       final v = userIds;
       final arr0 = [];
-      v!.forEach((v) {
+      for (var v in v!) {
         arr0.add(v);
-      });
+      }
       data['user_ids'] = arr0;
     }
     return data;

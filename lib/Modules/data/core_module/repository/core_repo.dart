@@ -246,10 +246,10 @@ class CoreRepo implements ICoreModule {
       );
   @override
   Future<Response?> deleteNotification(
-    Map<String, dynamic>? delete_notification,
+    Map<String, dynamic>? deleteNotification,
   ) async => await DioClient().deleteRequest(
     isHeaderRequire: true,
-    deleteId: delete_notification!['id'],
+    deleteId: deleteNotification!['id'],
     context: AppNavigatorKey.key.currentContext,
     endPoint: dotenv.get('DELETE_NOTIFICATIONS'),
   );

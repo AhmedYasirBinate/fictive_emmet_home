@@ -41,7 +41,7 @@ class VideoAvatar extends StatelessWidget {
                       fit: BoxFit.cover,
                       image: NetworkImage(dotenv.get("IMAGE_URL") + imageURL!),
                     )
-                  : DecorationImage(
+                  : const DecorationImage(
                       fit: BoxFit.cover,
                       image: AssetImage(
                         AssetPaths.PROEPRTY_IMAGE,

@@ -1,8 +1,6 @@
 import 'package:emmet/Modules/Home%20Module/Groups/models/groups_post_model.dart';
 import 'package:emmet/Modules/Home%20Module/Groups/models/saved_videos_model.dart';
-import 'package:emmet/Modules/Home%20Module/Home/model/property_list_model.dart';
 import 'package:emmet/Modules/Home%20Module/Home/widget/small_video_card.dart';
-import 'package:emmet/Modules/Home%20Module/Home/widget/video_avtar.dart';
 import 'package:emmet/Modules/Home%20Module/Home/widget/video_player.dart';
 import 'package:emmet/Widgets/button_widgets/custom_button.dart';
 import 'package:emmet/Widgets/logo_and_backgrounds/background.dart';

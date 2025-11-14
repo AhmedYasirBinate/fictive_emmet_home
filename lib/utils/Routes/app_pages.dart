@@ -25,11 +25,11 @@ class AppPages {
   static final routes = [
     GetPage(
       name: Paths.SPLASH_SCREEN_ROUTE,
-      page: () => SplashScreen(),
+      page: () => const SplashScreen(),
     ),
     GetPage(
       name: Paths.PRE_LOGIN_SCREEN_ROUTE,
-      page: () => PreLogin(),
+      page: () => const PreLogin(),
     ),
     GetPage(
       name: Paths.LOGIN_SCREEN_ROUTE,
@@ -41,7 +41,7 @@ class AppPages {
     ),
     GetPage(
       name: Paths.ROLE_SCREEN_ROUTE,
-      page: () => RoleScreen(),
+      page: () => const RoleScreen(),
     ),
     GetPage(
       name: Paths.CREATE_PROFILE_USER_SCREEN_ROUTE,
@@ -53,11 +53,11 @@ class AppPages {
     ),
     GetPage(
       name: Paths.CONTENT_SCREEN_ROUTE,
-      page: () => ContentScreen(),
+      page: () => const ContentScreen(),
     ),
     GetPage(
       name: Paths.SUBSCRIPTION_SCREEN_ROUTE,
-      page: () => SubscriptionScreen(),
+      page: () => const SubscriptionScreen(),
     ),
     GetPage(
       name: Paths.FILTER_SEARCH_SCREEN_ROUTE,
@@ -73,11 +73,11 @@ class AppPages {
     ),
     GetPage(
       name: Paths.CREATE_GROUP_SCREEN_ROUTE,
-      page: () => CreateGroup(),
+      page: () => const CreateGroup(),
     ),
       GetPage(
       name: Paths.NOTIFICATION_SCREEN_ROUTE,
-      page: () => NotificationScreen(),
+      page: () => const NotificationScreen(),
     ),
       GetPage(
       name: Paths.SHARE_TO_GROUP_SCREEN_ROUTE,
@@ -97,7 +97,7 @@ class AppPages {
     ),
       GetPage(
       name: Paths.GROUP_SCREEN_ROUTE,
-      page: () => GroupScreenClient(),
+      page: () => const GroupScreenClient(),
     ),
       GetPage(
       name: Paths.MY_CLIENTS_SCREEN_ROUTE,

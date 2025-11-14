@@ -371,7 +371,8 @@ class AuthProvider extends ChangeNotifier {
         _appleChangeState(States.failure);
       }
       // _socialLoginChangeState(States.success);
-    } on DioException catch (_) {
+    } on DioException catch (error) {
+      log(error.message.toString());
       _appleChangeState(States.failure);
     }
     return null;

@@ -279,7 +279,7 @@ class CoreProvider extends ChangeNotifier {
       SharedPreference().setUser(user: response.toString());
       _userdata = UserModel.fromJson(response.data);
 
-      Utils.showToast(message: response!.statusMessage.toString());
+      Utils.showToast(message: response.statusMessage.toString());
 
       _buySubscriptionChangeState(States.success);
     } on DioException catch (_) {

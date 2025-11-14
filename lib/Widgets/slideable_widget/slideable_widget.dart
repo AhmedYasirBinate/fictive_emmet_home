@@ -7,7 +7,7 @@ class CustomSlidableWidget extends StatelessWidget {
   final Function()? onTap;
   final bool? isenable;
 
-  CustomSlidableWidget(
+  const CustomSlidableWidget(
       {super.key, required this.child, this.onTap, this.isenable});
 
   @override

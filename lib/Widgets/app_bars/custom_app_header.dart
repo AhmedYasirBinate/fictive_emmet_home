@@ -47,7 +47,7 @@ class CustomAppHeader extends StatelessWidget {
           child: DecoratedBox(
             decoration:
                 is_registration == false
-                    ? BoxDecoration(
+                    ? const BoxDecoration(
                       borderRadius: BorderRadius.only(
                         bottomLeft: Radius.circular(15),
                         bottomRight: Radius.circular(15),

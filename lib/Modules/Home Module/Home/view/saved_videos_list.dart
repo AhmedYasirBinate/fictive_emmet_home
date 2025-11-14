@@ -27,7 +27,7 @@ import '../../../data/core_module/provider/core_provider.dart';
 import '../model/property_list_model.dart';
 
 class SavedVideosListScreen extends StatefulWidget {
-  SavedVideosListScreen({Key? key}) : super(key: key);
+  const SavedVideosListScreen({Key? key}) : super(key: key);
 
   @override
   State<SavedVideosListScreen> createState() => _SavedVideosListScreenState();
@@ -151,11 +151,11 @@ class _SavedVideosListScreenState extends State<SavedVideosListScreen> {
                                 Get.back();
                               }
                               return val.saveUnsaveVideoState == States.loading
-                                  ? Row(
+                                  ? const Row(
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     crossAxisAlignment:
                                         CrossAxisAlignment.center,
-                                    children: const [
+                                    children: [
                                       CircularProgressIndicator(
                                         backgroundColor: AppColors.WHITE_COLOR,
                                         color: AppColors.RED_COLOR,

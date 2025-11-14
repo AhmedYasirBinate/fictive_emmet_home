@@ -53,7 +53,7 @@ class BackgroundImage extends StatelessWidget {
                   : null,
               color: is_registration == false
                   ? AppColors.HOME_BACKGROUND_COLOR
-                  : Color.fromARGB(255, 231, 225, 225),
+                  : const Color.fromARGB(255, 231, 225, 225),
             ),
             child: is_bottomNav == false ? 
             // is_registration==true? BackdropFilter(

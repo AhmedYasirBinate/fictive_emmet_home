@@ -1,8 +1,6 @@
-import 'package:emmet/Widgets/toast_dialogs_sheet/custom_dialoge.dart';
 import 'package:emmet/utils/app_color.dart';
 import 'package:emmet/utils/assets_paths.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class SmallVideoCard extends StatelessWidget {
   String? imageUrl;

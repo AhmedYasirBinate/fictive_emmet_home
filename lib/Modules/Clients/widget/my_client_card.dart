@@ -1,7 +1,6 @@
 import 'package:emmet/Widgets/text_widgets/text_widget.dart';
 import 'package:emmet/Widgets/user_avatar/custom_avatar.dart';
 import 'package:emmet/utils/app_strings.dart';
-import 'package:emmet/utils/assets_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 

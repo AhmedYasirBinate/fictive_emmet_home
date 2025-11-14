@@ -24,7 +24,7 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 class CreateProfile extends StatefulWidget {
-  CreateProfile({super.key});
+  const CreateProfile({super.key});
   @override
   State<CreateProfile> createState() => _CreateProfileState();
 }
@@ -224,7 +224,7 @@ class _CreateProfileState extends State<CreateProfile> {
                     val.createProfile(
                       CreateProfileModel(
                         userImage:
-                            _profileImage != null ? _profileImage!.path : null,
+                            _profileImage?.path,
                         id: val.userdata!.data!.Id,
                         firstName: first_name.text,
                         lastName: last_name.text,
@@ -241,7 +241,7 @@ class _CreateProfileState extends State<CreateProfile> {
                     val.updateProfile(
                       CreateProfileModel(
                         userImage:
-                            _profileImage != null ? _profileImage!.path : null,
+                            _profileImage?.path,
                         id: val.userdata!.data!.Id,
                         firstName: first_name.text,
                         lastName: last_name.text,

@@ -33,7 +33,7 @@ class OtpVerificationForm extends StatefulWidget {
 class _OtpVerificationFormState extends State<OtpVerificationForm> {
   final TextEditingController pinController = TextEditingController();
 
-  CountDownController _countDownController = CountDownController();
+  final CountDownController _countDownController = CountDownController();
 
   @override
   Widget build(BuildContext context) {
@@ -235,10 +235,10 @@ class _OtpVerificationFormState extends State<OtpVerificationForm> {
         val.initState();
       }
       return val.verifyResendOtpState == States.loading
-          ? Row(
+          ? const Row(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
-              children: const [
+              children: [
                 CircularProgressIndicator(
                   backgroundColor: AppColors.WHITE_COLOR,
                   color: AppColors.RED_COLOR,

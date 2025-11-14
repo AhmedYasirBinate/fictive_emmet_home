@@ -198,7 +198,7 @@ class _PrivacyAndTermsState extends State<PrivacyAndTerms> {
             Get.back();
           },
           // child: Image.asset(AssetPaths.backIcon, scale: 3),
-          child: Icon(Icons.arrow_back_ios),
+          child: const Icon(Icons.arrow_back_ios),
         ),
         backgroundColor: AppColors.WHITE_COLOR,
         centerTitle: true,
@@ -234,7 +234,7 @@ class _PrivacyAndTermsState extends State<PrivacyAndTerms> {
       future: _getContentData,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         } else {
           if (snapshot.data != null) {
             _webViewController.loadRequest(
@@ -250,7 +250,7 @@ class _PrivacyAndTermsState extends State<PrivacyAndTerms> {
               child: WebViewWidget(controller: _webViewController),
             );
           } else {
-            return Center(child: Text("Data Not Found"));
+            return const Center(child: Text("Data Not Found"));
           }
         }
       },

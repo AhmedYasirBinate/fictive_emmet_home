@@ -18,7 +18,7 @@ import '../../Home Module/Groups/models/my_clients_model.dart';
 
 ///Share To Client
 class ShareToClientScreen extends StatefulWidget {
-  ShareToClientScreen({
+  const ShareToClientScreen({
     Key? key,
   }) : super(key: key);
 
@@ -65,11 +65,11 @@ class _ShareToClientScreenState extends State<ShareToClientScreen> {
             horizontal: screeen_padding.screenPadding),
         child: Consumer<CoreProvider>(builder: (context, val, _) {
           return val.clientListState == States.loading
-              ? Center(
+              ? const Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
-                    children: const [
+                    children: [
                       CircularProgressIndicator(
                         backgroundColor: AppColors.WHITE_COLOR,
                         color: AppColors.RED_COLOR,
@@ -89,11 +89,11 @@ class _ShareToClientScreenState extends State<ShareToClientScreen> {
                     color: AppColors.WHITE_COLOR,
                   ),
                   child: val.shareVideostate == States.loading
-                      ? Center(
+                      ? const Center(
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.center,
-                            children: const [
+                            children: [
                               CircularProgressIndicator(
                                 backgroundColor: AppColors.WHITE_COLOR,
                                 color: AppColors.RED_COLOR,

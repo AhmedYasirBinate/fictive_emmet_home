@@ -2,9 +2,7 @@ import 'package:emmet/Modules/Home%20Module/Groups/models/add_member_model.dart'
 import 'package:emmet/Modules/Home%20Module/Groups/models/my_clients_model.dart';
 import 'package:emmet/Widgets/button_widgets/custom_button.dart';
 import 'package:emmet/Widgets/logo_and_backgrounds/background.dart';
-import 'package:emmet/Widgets/text_fields/custom_text_search_field.dart';
 import 'package:emmet/Widgets/text_widgets/text_widget.dart';
-import 'package:emmet/Widgets/toast_dialogs_sheet/toast.dart';
 import 'package:emmet/Widgets/user_avatar/custom_avatar.dart';
 import 'package:emmet/utils/app_color.dart';
 import 'package:emmet/utils/app_padding.dart';
@@ -18,7 +16,6 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 import '../../../data/core_module/provider/core_provider.dart';
-import '../../Home/model/property_list_model.dart';
 import '../models/my_group_model.dart';
 
 ///Add New Members

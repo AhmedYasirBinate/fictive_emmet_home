@@ -9,12 +9,12 @@ import 'package:emmet/utils/utils.dart';
 class ImagePickerBottomSheet extends StatelessWidget {
    final Function(File)? setFile;
 
-  ImagePickerBottomSheet({this.setFile});
+  const ImagePickerBottomSheet({super.key, this.setFile});
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Container(
+      child: SizedBox(
         // decoration: const BoxDecoration(
         //   gradient: LinearGradient(
         //       begin: Alignment.topCenter,
@@ -29,7 +29,7 @@ class ImagePickerBottomSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              leading:  Icon(
+              leading:  const Icon(
                 Icons.photo_camera,
                 color: AppColors.RED_COLOR,
               ),
@@ -45,9 +45,9 @@ class ImagePickerBottomSheet extends StatelessWidget {
                 setFile: setFile,
               ),
             ),
-            Divider(color: AppColors.BLACK_COLOR),
+            const Divider(color: AppColors.BLACK_COLOR),
             ListTile(
-              leading:  Icon(
+              leading:  const Icon(
                 Icons.photo_library,
                 color: AppColors.RED_COLOR,
               ),

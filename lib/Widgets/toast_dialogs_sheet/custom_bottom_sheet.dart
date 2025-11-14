@@ -19,7 +19,7 @@ class CustomBottomSheet extends StatelessWidget {
             topRight: Radius.circular(25),
           )),
       child: Padding(
-        padding: EdgeInsets.all(5),
+        padding: const EdgeInsets.all(5),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -35,7 +35,7 @@ class CustomBottomSheet extends StatelessWidget {
             SizedBox(
               height: 15.h,
             ),
-            child ?? SizedBox.square()
+            child ?? const SizedBox.square()
           ],
         ),
       ),

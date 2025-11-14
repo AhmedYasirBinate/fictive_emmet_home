@@ -24,7 +24,7 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 class ClientProfileScreen extends StatefulWidget {
-  ClientProfileScreen({
+  const ClientProfileScreen({
     Key? key,
   }) : super(key: key);
 

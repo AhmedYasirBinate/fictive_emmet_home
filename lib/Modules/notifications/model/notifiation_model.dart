@@ -101,7 +101,7 @@ class NotificationsModel {
       v.forEach((v) {
         arr0.add(NotificationsModelData.fromJson(v));
       });
-      this.data = arr0;
+      data = arr0;
     }
   }
   Map<String, dynamic> toJson() {
@@ -111,9 +111,9 @@ class NotificationsModel {
     if (this.data != null) {
       final v = this.data;
       final arr0 = [];
-      v!.forEach((v) {
+      for (var v in v!) {
         arr0.add(v!.toJson());
-      });
+      }
       data['data'] = arr0;
     }
     return data;

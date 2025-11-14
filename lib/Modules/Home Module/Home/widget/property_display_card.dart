@@ -86,7 +86,7 @@ class PropertyDisplayCard extends StatelessWidget {
                     Consumer<CoreProvider>(builder: (context, val, _) {
                       return InkWell(
                           onTap: ontapMore,
-                          child: Container(
+                          child: SizedBox(
                             height: 20,
                             width: 20,
                             child: Image.asset(

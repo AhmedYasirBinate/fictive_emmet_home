@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 
-import '../../../notifications/data/notification_model.dart';
 import '../../../notifications/model/notifiation_model.dart';
 
 abstract class ICoreModule {

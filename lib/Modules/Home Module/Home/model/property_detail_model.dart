@@ -127,17 +127,17 @@ class PropertyDetailModelData {
     if (videos != null) {
       final v = videos;
       final arr0 = [];
-      v!.forEach((v) {
+      for (var v in v!) {
         arr0.add(v);
-      });
+      }
       data['videos'] = arr0;
     }
     if (thunmbnail != null) {
       final v = thunmbnail;
       final arr0 = [];
-      v!.forEach((v) {
+      for (var v in v!) {
         arr0.add(v);
-      });
+      }
       data['thunmbnail'] = arr0;
     }
     data['state'] = state;
@@ -199,9 +199,7 @@ class PropertyDetailModel {
     final data = <String, dynamic>{};
     data['status'] = status;
     data['message'] = message;
-    if (data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    return data;
+    data['data'] = this.data!.toJson();
+      return data;
   }
 }

@@ -20,7 +20,7 @@ import '../../data/core_module/provider/core_provider.dart';
 
 ///My Clients Screen
 class MyClientsScreen extends StatefulWidget {
-  MyClientsScreen({
+  const MyClientsScreen({
     Key? key,
   }) : super(key: key);
 

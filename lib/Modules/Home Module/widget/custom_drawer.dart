@@ -23,7 +23,7 @@ import '../../../utils/enums.dart';
 import '../../../utils/validation.dart';
 
 class CustomDrawer extends StatefulWidget {
-  CustomDrawer({super.key});
+  const CustomDrawer({super.key});
 
   @override
   State<CustomDrawer> createState() => _CustomDrawerState();
@@ -202,9 +202,12 @@ class _CustomDrawerState extends State<CustomDrawer> {
           val.initState();
         }
         return val.logoutState == States.loading
-            ? const CircularProgressIndicator(
-              backgroundColor: AppColors.WHITE_COLOR,
-              color: AppColors.RED_COLOR,
+            ? Padding(
+              padding: EdgeInsets.only(left: 10.w),
+              child: const CircularProgressIndicator(
+                backgroundColor: AppColors.WHITE_COLOR,
+                color: AppColors.RED_COLOR,
+              ),
             )
             : GestureDetector(
               onTap: () {
@@ -388,10 +391,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
         padding: EdgeInsets.only(left: 20.w, top: 3.h, bottom: 3.h),
         margin: EdgeInsets.only(top: 5.h, right: 26.w),
         child: Row(
-          children: [
-            _trailingImage(imagePath: imagePath),
-            _title(text: title),
-          ],
+          children: [_trailingImage(imagePath: imagePath), _title(text: title)],
         ),
       ),
     );
@@ -406,7 +406,7 @@ class _CustomDrawerState extends State<CustomDrawer> {
     );
   }
 
-  Widget _title({String? text, Color? color}) {
+  Widget _title({String? text}) {
     return CustomText(
       text: text,
       color: AppColors.WHITE_COLOR,

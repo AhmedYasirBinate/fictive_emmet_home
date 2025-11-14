@@ -8,14 +8,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class OTPVerification extends StatefulWidget {
-  OTPVerification({Key? key}) : super(key: key);
+  const OTPVerification({Key? key}) : super(key: key);
 
   @override
   State<OTPVerification> createState() => _OTPVerificationState();
 }
 
 class _OTPVerificationState extends State<OTPVerification> {
-int _duration = 59;
+final int _duration = 59;
 
 bool isTimeComplete = false;
 

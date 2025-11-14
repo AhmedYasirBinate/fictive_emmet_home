@@ -125,7 +125,7 @@ class _VideoPlayerState extends State<VideoPlayer> {
                     controller: chewieController!,
                   ),
                 )
-              : Center(
+              : const Center(
                   child: CircularProgressIndicator(
                     color: AppColors.RED_COLOR,
                   ),

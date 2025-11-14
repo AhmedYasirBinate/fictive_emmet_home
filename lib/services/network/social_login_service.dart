@@ -9,9 +9,7 @@ class SocialLoginService {
 
   Future<GoogleSignInAccount?> handleGoogleSignIn() async {
     try {
-      _googleSignIn = GoogleSignIn(
-        scopes: ['email'],
-      );
+      _googleSignIn = GoogleSignIn(scopes: ['email']);
 
       GoogleSignInAccount? googleSignInAccount = await _googleSignIn.signIn();
 
@@ -28,17 +26,22 @@ class SocialLoginService {
   }
 
   Future<AuthorizationCredentialAppleID?> appleSignIn() async {
-    AuthorizationCredentialAppleID? credential =
-        await SignInWithApple.getAppleIDCredential(
-      scopes: [
-        AppleIDAuthorizationScopes.email,
-        AppleIDAuthorizationScopes.fullName,
-      ],
-    );
-    log(credential.identityToken.toString());
+    try {
+      AuthorizationCredentialAppleID? credential =
+          await SignInWithApple.getAppleIDCredential(
+            scopes: [
+              AppleIDAuthorizationScopes.email,
+              AppleIDAuthorizationScopes.fullName,
+            ],
+          );
+      log(credential.identityToken.toString());
 
-    log(credential.email.toString());
-    return credential;
+      log(credential.email.toString());
+      return credential;
+    } catch (e) {
+      log(e.toString());
+    }
+    return null;
   }
 
   logout() {

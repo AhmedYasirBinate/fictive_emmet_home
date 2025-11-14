@@ -56,7 +56,7 @@ class LoginWithPhoneService {
             //print(authException.message);
           },
           codeSent: (String verificationId, int? forceResendingToken) {
-            log("Verification Id:${verificationId}");
+            log("Verification Id:$verificationId");
             // profile.value!.id = verificationId;
             cancelProgressBar();
             verificationIds = verificationId;
@@ -148,10 +148,10 @@ class LoginWithPhoneService {
       log("socialType  ----------------$socialType");
       log(" verificationId ----------------$verificationId");
 
-      AuthCredential _credential = PhoneAuthProvider.credential(
+      AuthCredential credential = PhoneAuthProvider.credential(
           verificationId: verificationId, smsCode: verificationCode);
 
-      _userCredential = await _firebase_auth.signInWithCredential(_credential);
+      _userCredential = await _firebase_auth.signInWithCredential(credential);
 
       _user = _userCredential?.user;
 
@@ -207,11 +207,11 @@ class LoginWithPhoneService {
         context: context,
         builder: (BuildContext builderContext) {
           return AlertDialog(
-            title: Text("Error"),
+            title: const Text("Error"),
             content: Text(errorMessage),
             actions: [
               TextButton(
-                child: Text("Ok"),
+                child: const Text("Ok"),
                 onPressed: () async {
                   Navigator.of(builderContext).pop();
                 },
@@ -234,7 +234,7 @@ class LoginWithPhoneService {
     setProgressBar();
     try {
       try {
-        _firebase_auth!.verifyPhoneNumber(
+        _firebase_auth.verifyPhoneNumber(
             phoneNumber: phoneNumber,
             timeout: const Duration(seconds: 60),
             verificationCompleted: (AuthCredential authCredential) async {

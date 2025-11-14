@@ -42,7 +42,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Transform.scale(
                   scale: .8,
                   child: CupertinoSwitch(
-                    activeColor: AppColors.RED_COLOR,
+                    activeTrackColor: AppColors.RED_COLOR,
                     thumbColor: AppColors.WHITE_COLOR,
                     value: pushNotificationStatus,
                     onChanged: (v) {
@@ -104,7 +104,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                     ],
                   )
-                : SizedBox.shrink(),
+                : const SizedBox.shrink(),
 
             10.verticalSpace,
             Center(

@@ -11,7 +11,7 @@ class TermsPrivacyTextWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.only(bottom: 10),
       width: 1.sw,
       // color: AppColors.BLACK_COLOR.withOpacity(0.3),
       child: Text.rich(

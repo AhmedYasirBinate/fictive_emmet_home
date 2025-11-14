@@ -10,13 +10,13 @@ PreferredSizeWidget? CustumAppBar(
   void Function()? onclickLead,
   final String? isAction,
   void Function()? onclickAction,
-  bool? is_registration,
+  bool? isRegistration,
 ) {
   return AppBar(
     leadingWidth: 65.sp,
     toolbarHeight: 0.09.sh,
     backgroundColor:
-        is_registration == true
+        isRegistration == true
             ? AppColors.TRANSPARENT_COLOR
             : AppColors.HOME_BACKGROUND_COLOR,
     elevation: 0.0,

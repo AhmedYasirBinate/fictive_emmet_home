@@ -33,7 +33,7 @@ class BottomNavigationBAr extends StatefulWidget {
 }
 
 class _BottomNavigationBArState extends State<BottomNavigationBAr> {
-  GlobalKey<ScaffoldState> globalkey = new GlobalKey<ScaffoldState>();
+  GlobalKey<ScaffoldState> globalkey = GlobalKey<ScaffoldState>();
 
   static const List title_LIST = [
     AppStrings.HOME,
@@ -43,7 +43,7 @@ class _BottomNavigationBArState extends State<BottomNavigationBAr> {
   ];
   final List<Widget> _widgetOptions = [
     const HomeScreen(),
-    GroupScreen(),
+    const GroupScreen(),
     const SettingsScreen(),
     ProfileScreen(),
   ];
@@ -61,7 +61,7 @@ class _BottomNavigationBArState extends State<BottomNavigationBAr> {
   @override
   Widget build(BuildContext context) {
     log(AppConstant.is_agent.toString());
-    Future<bool> _onWillPop() async {
+    Future<bool> onWillPop() async {
       return (await showDialog(
             barrierDismissible: false,
             context: context,
@@ -79,7 +79,7 @@ class _BottomNavigationBArState extends State<BottomNavigationBAr> {
     }
 
     return WillPopScope(
-      onWillPop: _onWillPop,
+      onWillPop: onWillPop,
       child: Scaffold(
         extendBody: false,
         // resizeToAvoidBottomInset: false,
@@ -88,7 +88,7 @@ class _BottomNavigationBArState extends State<BottomNavigationBAr> {
         body: Column(
           children: [
             appBarWidget(),
-            SizedBox(height: 50),
+            const SizedBox(height: 50),
             Expanded(
               child:
                   AppConstant.is_agent

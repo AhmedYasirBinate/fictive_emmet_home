@@ -233,7 +233,7 @@ class IntlPhoneField extends StatefulWidget {
   /// If unset, defaults to [EdgeInsets.zero].
   final EdgeInsets flagsButtonMargin;
 
-  IntlPhoneField({
+  const IntlPhoneField({
     Key? key,
     this.initialCountryCode,
     this.obscureText = false,
@@ -354,7 +354,7 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
         ),
       ),
     );
-    if (this.mounted) setState(() {});
+    if (mounted) setState(() {});
   }
 
   @override
@@ -426,14 +426,15 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
 
   Container _buildFlagsButton() {
     return Container(
-      padding: EdgeInsets.only(top: 5, bottom: 5, left: 15.5),
-      margin: EdgeInsets.only(top: 10, bottom: 10, right: 15.5),
+      padding: const EdgeInsets.only(top: 5, bottom: 5, left: 15.5),
+      margin: const EdgeInsets.only(top: 10, bottom: 10, right: 15.5),
       decoration:
-          BoxDecoration(border: Border(right: BorderSide(color: Colors.black))),
+          const BoxDecoration(border: Border(right: BorderSide(color: Colors.black))),
       child: DecoratedBox(
         decoration: widget.dropdownDecoration,
         child: InkWell(
           borderRadius: widget.dropdownDecoration.borderRadius as BorderRadius?,
+          onTap: widget.is_clickable ? _changeCountry : null,
           child: Padding(
             padding: widget.flagsButtonPadding,
             child: Row(
@@ -470,7 +471,6 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
               ],
             ),
           ),
-          onTap: widget.is_clickable ? _changeCountry : null,
         ),
       ),
     );

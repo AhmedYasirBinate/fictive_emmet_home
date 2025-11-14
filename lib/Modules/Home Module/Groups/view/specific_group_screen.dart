@@ -24,7 +24,7 @@ import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 
 class SpecificGroupScreen extends StatefulWidget {
-  SpecificGroupScreen({Key? key}) : super(key: key);
+  const SpecificGroupScreen({Key? key}) : super(key: key);
 
   @override
   State<SpecificGroupScreen> createState() => _SpecificGroupScreenState();
@@ -220,14 +220,14 @@ class _SpecificGroupScreenState extends State<SpecificGroupScreen> {
                                               }
                                               return val.deleteGroupPoststate ==
                                                       States.loading
-                                                  ? Row(
+                                                  ? const Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
                                                               .center,
                                                       crossAxisAlignment:
                                                           CrossAxisAlignment
                                                               .center,
-                                                      children: const [
+                                                      children: [
                                                         CircularProgressIndicator(
                                                           backgroundColor:
                                                               AppColors
@@ -528,14 +528,14 @@ class _SpecificGroupScreenClientState extends State<SpecificGroupScreenClient> {
                                               }
                                               return val.deleteGroupPoststate ==
                                                       States.loading
-                                                  ? Row(
+                                                  ? const Row(
                                                       mainAxisAlignment:
                                                           MainAxisAlignment
                                                               .center,
                                                       crossAxisAlignment:
                                                           CrossAxisAlignment
                                                               .center,
-                                                      children: const [
+                                                      children: [
                                                         CircularProgressIndicator(
                                                           backgroundColor:
                                                               AppColors

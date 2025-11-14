@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 import 'package:emmet/Modules/Auth/bloc/provider/auth_provider.dart';
 import 'package:emmet/Widgets/logo_and_backgrounds/app_logo.dart';
 import 'package:emmet/utils/Routes/app_routes.dart';

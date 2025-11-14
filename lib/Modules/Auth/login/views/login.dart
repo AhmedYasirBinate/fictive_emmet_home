@@ -14,7 +14,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
 class LogIn extends StatefulWidget {
-  LogIn({Key? key}) : super(key: key);
+  const LogIn({Key? key}) : super(key: key);
 
   @override
   State<LogIn> createState() => _LogInState();
@@ -52,7 +52,7 @@ class _LogInState extends State<LogIn> {
             //----------------Form----------------
             Get.arguments == AppStrings.SIGN_IN_WITH_NUMBER
                 ? SignInWithPhoneFormWidget()
-                : SignInForm(),
+                : const SignInForm(),
             SizedBox(height: 10.h),
           ]),
         ),

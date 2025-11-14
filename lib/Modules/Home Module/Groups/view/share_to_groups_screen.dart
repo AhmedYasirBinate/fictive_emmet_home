@@ -21,7 +21,7 @@ import '../models/my_group_model.dart';
 
 ///Share to Groups Screen
 class ShareToGroupsScreen extends StatefulWidget {
-  ShareToGroupsScreen({
+  const ShareToGroupsScreen({
     Key? key,
   }) : super(key: key);
 
@@ -99,11 +99,11 @@ class _ShareToGroupsScreenState extends State<ShareToGroupsScreen> {
               color: AppColors.WHITE_COLOR,
             ),
             child: val.shareVideostate == States.loading
-                ? Center(
+                ? const Center(
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       crossAxisAlignment: CrossAxisAlignment.center,
-                      children: const [
+                      children: [
                         CircularProgressIndicator(
                           backgroundColor: AppColors.WHITE_COLOR,
                           color: AppColors.RED_COLOR,

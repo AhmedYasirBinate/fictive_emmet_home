@@ -69,7 +69,7 @@ class Utils {
         cropImage(image: image.path, setFile: setFile, context: context);
       }
     } catch (e) {
-      print(e.toString() + "5455555555555555555555555555555555555555555");
+      print("${e}5455555555555555555555555555555555555555555");
     }
   }
 
@@ -113,7 +113,7 @@ class Utils {
         //   CropAspectRatioPreset.ratio4x3,
         //   CropAspectRatioPreset.ratio16x9,
         // ],
-        aspectRatio: CropAspectRatio(ratioX: 1, ratioY: 1),
+        aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
         uiSettings: [
           AndroidUiSettings(
             toolbarTitle: "Home",
@@ -130,11 +130,11 @@ class Utils {
       print("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
       print(croppedFile!.path);
       print("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
-      File _image = File(croppedFile.path);
-      print(_image);
+      File image0 = File(croppedFile.path);
+      print(image0);
       print("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
       // print(_image);
-      setFile!(_image);
+      setFile!(image0);
       print(setFile);
       print("@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@");
     } catch (e) {
@@ -174,8 +174,7 @@ class Utils {
           await showTimePicker(
             initialTime: time ?? TimeOfDay.now(),
             context: context!,
-          ) ??
-          null;
+          );
     } catch (e) {
       print(e.toString());
     }
@@ -184,13 +183,13 @@ class Utils {
 
   ///-------------------- Toast -------------------- ///
   static void showToast({String? message}) {
-    CustomToast().showToast(message: message!);
+    CustomToast().showToast(message: message ?? "");
   }
 
   ///-------------------- Format Date -------------------- ///
   static String formatDate({String? pattern, DateTime? date}) {
-    DateFormat _dateFormat = DateFormat(pattern);
-    return _dateFormat.format(date ?? DateTime.now());
+    DateFormat dateFormat = DateFormat(pattern);
+    return dateFormat.format(date ?? DateTime.now());
   }
 
   static String maskCardNumber(String inputString) {

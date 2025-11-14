@@ -196,17 +196,17 @@ class SavedVideosModelData {
     if (videos != null) {
       final v = videos;
       final arr0 = [];
-      v!.forEach((v) {
+      for (var v in v!) {
         arr0.add(v);
-      });
+      }
       data['videos'] = arr0;
     }
     if (thunmbnail != null) {
       final v = thunmbnail;
       final arr0 = [];
-      v!.forEach((v) {
+      for (var v in v!) {
         arr0.add(v);
-      });
+      }
       data['thunmbnail'] = arr0;
     }
     data['state'] = state;
@@ -284,7 +284,7 @@ class SavedVideosModel {
       v.forEach((v) {
         arr0.add(PropertyListModelData.fromJson(v));
       });
-      this.data = arr0;
+      data = arr0;
     }
   }
   Map<String, dynamic> toJson() {
@@ -294,9 +294,9 @@ class SavedVideosModel {
     if (this.data != null) {
       final v = this.data;
       final arr0 = [];
-      v!.forEach((v) {
+      for (var v in v!) {
         arr0.add(v!.toJson());
-      });
+      }
       data['data'] = arr0;
     }
     return data;

@@ -141,9 +141,7 @@ class CreateGroupDetailsModel {
     final data = <String, dynamic>{};
     data['status'] = status;
     data['message'] = message;
-    if (data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    return data;
+    data['data'] = this.data!.toJson();
+      return data;
   }
 }
